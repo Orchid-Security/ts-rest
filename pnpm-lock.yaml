@@ -204,10 +204,10 @@ importers:
   libs/ts-rest/nest:
     dependencies:
       '@nestjs/common':
-        specifier: ^9.0.0 || ^10.0.0 || ^11.0.0
+        specifier: ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
         version: 10.3.10(reflect-metadata@0.1.13)(rxjs@7.8.1)
       '@nestjs/core':
-        specifier: ^9.0.0 || ^10.0.0 || ^11.0.0
+        specifier: ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
         version: 10.3.10(@nestjs/common@10.3.10(reflect-metadata@0.1.13)(rxjs@7.8.1))(@nestjs/platform-express@10.3.10)(reflect-metadata@0.1.13)(rxjs@7.8.1)
       rxjs:
         specifier: ^7.1.0
@@ -232,7 +232,7 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2
       zod:
-        specifier: ^3.22.3
+        specifier: ^3.22.3 || ^4.0.0
         version: 3.22.3
 
 packages:

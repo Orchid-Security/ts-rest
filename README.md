@@ -1,5 +1,54 @@
 # ts-rest
 
+## Orchid fork
+
+This is Orchid Security's fork of ts-rest. It publishes three packages to GitHub Packages (`https://npm.pkg.github.com`):
+
+| Package | Replaces |
+| --- | --- |
+| `@orchid-security/ts-rest-core` | `@ts-rest/core` |
+| `@orchid-security/ts-rest-nest` | `@ts-rest/nest` |
+| `@orchid-security/ts-rest-open-api` | `@ts-rest/open-api` |
+
+Release 3.53.0 has the same code as upstream `3.53.0-rc.1`. Only the package names, the publish config and the peer ranges change: `@ts-rest/nest` also accepts NestJS 12, and `@ts-rest/open-api` also accepts Zod 4.
+
+**Consumers must alias all three `@ts-rest/*` names.** Inside these packages, nest and open-api still import `@ts-rest/core` and declare a peer on that name. If you alias only some names, your install can end up with two copies of core, which breaks `instanceof` checks such as `TsRestException`. With all three aliased, imports in your code stay `@ts-rest/*`.
+
+pnpm (`package.json`, or `overrides` in `pnpm-workspace.yaml`):
+
+```json
+{
+  "pnpm": {
+    "overrides": {
+      "@ts-rest/core": "npm:@orchid-security/ts-rest-core@3.53.0",
+      "@ts-rest/nest": "npm:@orchid-security/ts-rest-nest@3.53.0",
+      "@ts-rest/open-api": "npm:@orchid-security/ts-rest-open-api@3.53.0"
+    }
+  }
+}
+```
+
+npm (`package.json`):
+
+```json
+{
+  "dependencies": {
+    "@ts-rest/core": "npm:@orchid-security/ts-rest-core@3.53.0",
+    "@ts-rest/nest": "npm:@orchid-security/ts-rest-nest@3.53.0"
+  },
+  "overrides": {
+    "@ts-rest/core": "npm:@orchid-security/ts-rest-core@3.53.0",
+    "@ts-rest/nest": "npm:@orchid-security/ts-rest-nest@3.53.0",
+    "@ts-rest/open-api": "npm:@orchid-security/ts-rest-open-api@3.53.0"
+  }
+}
+```
+
+Your `.npmrc` must map the scope to GitHub Packages: `@orchid-security:registry=https://npm.pkg.github.com`.
+
+Check that a single core is installed with `pnpm why @ts-rest/core` (or `npm ls @ts-rest/core`).
+
+
 ## Maintenance status
 
 **ts-rest is no longer maintained.** There are no planned releases, including V4, bug fixes, security updates, or support.
