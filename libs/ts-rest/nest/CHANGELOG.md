@@ -1,5 +1,12 @@
 # @ts-rest/nest
 
+## 3.53.0
+
+### Minor Changes
+
+- f36510a: Support the "Standard Schema" validation interface to enable support for Zod4, Valibot, Arktype etc.
+- republish as @orchid-security/ts-rest-\*; allow nestjs 12 and zod 4 peers
+
 ## 3.52.1
 
 ## 3.52.0

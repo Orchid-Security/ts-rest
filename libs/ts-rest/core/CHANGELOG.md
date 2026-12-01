@@ -1,5 +1,18 @@
 # @ts-rest/core
 
+## 3.53.0
+
+### Minor Changes
+
+- f36510a: Support the "Standard Schema" validation interface to enable support for Zod4, Valibot, Arktype etc.
+- republish as @orchid-security/ts-rest-\*; allow nestjs 12 and zod 4 peers
+
+### Patch Changes
+
+- 2c6367c: Fix handling of responses with no body and content type json header
+- 0ca71d0: Fixed a bug where leading and trailing forward slashes the baseUrl and path would double up
+- 612c295: allow passing numbers as path params into ts-rest core
+
 ## 3.52.1
 
 ### Patch Changes

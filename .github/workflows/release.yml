@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  NX_NO_CLOUD: true
+
+jobs:
+  release:
+    name: Publish to GitHub Packages
+    # workflow_dispatch can target any ref; only ever publish from main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22.20.0
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@orchid-security'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # changeset publish discovers packages through the root "workspaces" field,
+      # so point it at the built packages in dist/ instead of the sources.
+      - name: Point workspaces at dist
+        run: sed -e "s;libs/ts-rest/\*;dist/libs/ts-rest/*;g" package.json > package-new.json && mv package-new.json package.json
+
+      # changeset publish creates annotated tags, which need a committer identity.
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Builds, runs verify-dist, then publishes every package whose version is
+      # not yet in the registry. Versions that already exist are skipped, so a
+      # re-run is a no-op.
+      - name: Build and publish
+        run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Push tags even if publish failed part-way, so tags for the packages that
+      # did publish are not lost (a re-run skips them and would not recreate them).
+      - name: Push release tags
+        if: ${{ !cancelled() }}
+        run: git push --no-verify origin --tags

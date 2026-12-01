@@ -1,6 +1,6 @@
 {
-  "name": "@ts-rest/nest",
-  "version": "3.52.1",
+  "name": "@orchid-security/ts-rest-nest",
+  "version": "3.53.0",
   "private": false,
   "description": "Nest server integration for @ts-rest",
   "keywords": [
@@ -15,18 +15,21 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ts-rest/ts-rest.git",
+    "url": "https://github.com/Orchid-Security/ts-rest.git",
     "directory": "libs/ts-rest/nest"
   },
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "devDependencies": {
     "@nestjs/platform-express": "^9.0.0 || ^10.0.0 || ^11.0.0",
     "@nestjs/platform-fastify": "^9.0.0 || ^10.0.0 || ^11.0.0",
     "fastify": "^4.0.0"
   },
   "peerDependencies": {
-    "@nestjs/common": "^9.0.0 || ^10.0.0 || ^11.0.0",
-    "@nestjs/core": "^9.0.0 || ^10.0.0 || ^11.0.0",
+    "@nestjs/common": "^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
     "rxjs": "^7.1.0"
   }
 }

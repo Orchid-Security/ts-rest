@@ -3,7 +3,10 @@
   "compilerOptions": {
     "outDir": "../../../dist/out-tsc",
     "declaration": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "@ts-rest/core": ["dist/libs/ts-rest/core"]
+    }
   },
   "include": ["**/*.ts"],
   "exclude": ["jest.config.ts", "**/*.spec.ts", "**/*.test.ts"]

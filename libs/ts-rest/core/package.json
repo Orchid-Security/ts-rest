@@ -1,6 +1,6 @@
 {
-  "name": "@ts-rest/core",
-  "version": "3.52.1",
+  "name": "@orchid-security/ts-rest-core",
+  "version": "3.53.0",
   "private": false,
   "description": "RPC-like experience over a regular REST API, with type safe server implementations 🪄",
   "keywords": [
@@ -14,10 +14,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ts-rest/ts-rest.git",
+    "url": "https://github.com/Orchid-Security/ts-rest.git",
     "directory": "libs/ts-rest/core"
   },
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "peerDependencies": {
     "@types/node": "^18.18.7 || >=20.8.4"
   },
