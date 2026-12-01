@@ -42,13 +42,22 @@ for (const [pkg, manifest] of Object.entries(manifests)) {
   const peers = manifest.peerDependencies ?? {};
 
   if (manifest.name !== `@orchid-security/ts-rest-${pkg}`) {
-    fail(pkg, `name is ${manifest.name}, expected @orchid-security/ts-rest-${pkg}`);
+    fail(
+      pkg,
+      `name is ${manifest.name}, expected @orchid-security/ts-rest-${pkg}`,
+    );
   }
   if (manifest.publishConfig?.registry !== REGISTRY) {
-    fail(pkg, `publishConfig.registry is ${manifest.publishConfig?.registry}, expected ${REGISTRY}`);
+    fail(
+      pkg,
+      `publishConfig.registry is ${manifest.publishConfig?.registry}, expected ${REGISTRY}`,
+    );
   }
   if (!manifest.repository?.url?.includes(REPOSITORY)) {
-    fail(pkg, `repository.url is ${manifest.repository?.url}, expected it to contain ${REPOSITORY}`);
+    fail(
+      pkg,
+      `repository.url is ${manifest.repository?.url}, expected it to contain ${REPOSITORY}`,
+    );
   }
 
   if (pkg === 'core') {
@@ -60,7 +69,10 @@ for (const [pkg, manifest] of Object.entries(manifests)) {
 
   const expectedCorePeer = '~' + manifest.version.replace(/\.\d+$/, '.0');
   if (peers['@ts-rest/core'] !== expectedCorePeer) {
-    fail(pkg, `@ts-rest/core peer is ${peers['@ts-rest/core']}, expected ${expectedCorePeer}`);
+    fail(
+      pkg,
+      `@ts-rest/core peer is ${peers['@ts-rest/core']}, expected ${expectedCorePeer}`,
+    );
   }
 
   if (pkg === 'nest') {
@@ -79,7 +91,10 @@ for (const [pkg, manifest] of Object.entries(manifests)) {
   );
   for (const file of codeFiles) {
     if (readFileSync(file, 'utf8').includes('@orchid-security/')) {
-      fail(pkg, `${file} references @orchid-security/; imports must stay @ts-rest/core`);
+      fail(
+        pkg,
+        `${file} references @orchid-security/; imports must stay @ts-rest/core`,
+      );
     }
   }
 }
