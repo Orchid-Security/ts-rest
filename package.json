@@ -5,7 +5,7 @@
   "scripts": {
     "version-packages": "changeset version",
     "version-packages-update-lockfile": "changeset version && pnpm install --no-frozen-lockfile",
-    "release": "pnpm nx run-many --target=build --projects=ts-rest* && changeset publish",
+    "release": "pnpm nx run-many --target=build --projects=ts-rest-core,ts-rest-nest,ts-rest-open-api && node tools/scripts/verify-dist.mjs && changeset publish",
     "affected:all": "pnpm nx affected -t lint test build",
     "ts-rest:build-watch": "pnpm nx run-many --target=build --projects=ts-rest-core,ts-rest-nest,ts-rest-open-api --parallel --watch",
     "build-test-all": "nx run-many --targets=lint,test,build",
