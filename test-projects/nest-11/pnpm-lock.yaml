@@ -19,10 +19,10 @@ importers:
         version: 11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/core@11.0.9)
       '@ts-rest/core':
         specifier: file:../../dist/libs/ts-rest/core
-        version: file:../../dist/libs/ts-rest/core(@types/node@22.13.1)
+        version: '@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1)'
       '@ts-rest/nest':
         specifier: file:../../dist/libs/ts-rest/nest
-        version: file:../../dist/libs/ts-rest/nest(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/core@11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1))(@ts-rest/core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1))(rxjs@7.8.1)
+        version: '@orchid-security/ts-rest-nest@file:../../dist/libs/ts-rest/nest(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/core@11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1))(@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1))(rxjs@7.8.1)'
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -785,6 +785,22 @@ packages:
     engines: {node: ^14.18.0 || >=16.10.0, npm: '>=5.10.0'}
     hasBin: true
 
+  '@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core':
+    resolution: {directory: ../../dist/libs/ts-rest/core, type: directory}
+    peerDependencies:
+      '@types/node': ^18.18.7 || >=20.8.4
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@orchid-security/ts-rest-nest@file:../../dist/libs/ts-rest/nest':
+    resolution: {directory: ../../dist/libs/ts-rest/nest, type: directory}
+    peerDependencies:
+      '@nestjs/common': ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+      '@nestjs/core': ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+      '@ts-rest/core': ~3.53.0
+      rxjs: ^7.1.0
+
   '@pkgr/core@0.1.1':
     resolution: {integrity: sha512-cq8o4cWH0ibXh9VGi5P20Tu9XF/0fFXl9EUinr9QfTM7a7p0oTA4iJRCQWppXR1Pg8dSM0UCItCkPwsk9qWWYA==}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
@@ -897,22 +913,6 @@ packages:
 
   '@tokenizer/token@0.3.0':
     resolution: {integrity: sha512-OvjF+z51L3ov0OyAU0duzsYuvO01PH7x4t6DJx+guahgTnBHkhJdG7soQeTSFLWN3efnHyibZ4Z8l2EuWwJN3A==}
-
-  '@ts-rest/core@file:../../dist/libs/ts-rest/core':
-    resolution: {directory: ../../dist/libs/ts-rest/core, type: directory}
-    peerDependencies:
-      '@types/node': ^18.18.7 || >=20.8.4
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@ts-rest/nest@file:../../dist/libs/ts-rest/nest':
-    resolution: {directory: ../../dist/libs/ts-rest/nest, type: directory}
-    peerDependencies:
-      '@nestjs/common': ^9.0.0 || ^10.0.0 || ^11.0.0
-      '@nestjs/core': ^9.0.0 || ^10.0.0 || ^11.0.0
-      '@ts-rest/core': ~3.52.0
-      rxjs: ^7.1.0
 
   '@tsconfig/node10@1.0.11':
     resolution: {integrity: sha512-DcRjDCujK/kCk/cUe8Xz8ZSpm8mS3mNNpta+jGCA6USEDfktlNvm1+IuZ9eTcDbNk41BHwpHHeW+N1lKCz4zOw==}
@@ -4213,6 +4213,17 @@ snapshots:
     dependencies:
       consola: 3.4.0
 
+  '@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1)':
+    optionalDependencies:
+      '@types/node': 22.13.1
+
+  '@orchid-security/ts-rest-nest@file:../../dist/libs/ts-rest/nest(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/core@11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1))(@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1))(rxjs@7.8.1)':
+    dependencies:
+      '@nestjs/common': 11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1)
+      '@nestjs/core': 11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1)
+      '@ts-rest/core': '@orchid-security/ts-rest-core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1)'
+      rxjs: 7.8.1
+
   '@pkgr/core@0.1.1': {}
 
   '@sec-ant/readable-stream@0.4.1': {}
@@ -4301,17 +4312,6 @@ snapshots:
       defer-to-connect: 2.0.1
 
   '@tokenizer/token@0.3.0': {}
-
-  '@ts-rest/core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1)':
-    optionalDependencies:
-      '@types/node': 22.13.1
-
-  '@ts-rest/nest@file:../../dist/libs/ts-rest/nest(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/core@11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1))(@ts-rest/core@file:../../dist/libs/ts-rest/core(@types/node@22.13.1))(rxjs@7.8.1)':
-    dependencies:
-      '@nestjs/common': 11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1)
-      '@nestjs/core': 11.0.9(@nestjs/common@11.0.9(reflect-metadata@0.2.2)(rxjs@7.8.1))(@nestjs/platform-express@11.0.9)(reflect-metadata@0.2.2)(rxjs@7.8.1)
-      '@ts-rest/core': file:../../dist/libs/ts-rest/core(@types/node@22.13.1)
-      rxjs: 7.8.1
 
   '@tsconfig/node10@1.0.11': {}
 
