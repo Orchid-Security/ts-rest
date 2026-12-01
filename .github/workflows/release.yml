@@ -20,6 +20,8 @@ env:
 jobs:
   release:
     name: Publish to GitHub Packages
+    # workflow_dispatch can target any ref; only ever publish from main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -57,5 +59,8 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Push tags even if publish failed part-way, so tags for the packages that
+      # did publish are not lost (a re-run skips them and would not recreate them).
       - name: Push release tags
+        if: ${{ !cancelled() }}
         run: git push --no-verify origin --tags
